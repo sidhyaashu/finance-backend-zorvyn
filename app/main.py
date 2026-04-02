@@ -5,6 +5,7 @@ from fastapi.responses import JSONResponse
 from app.middleware.logging_middleware import LoggingMiddleware
 from app.core.logging import setup_logging
 from app.db.session import engine, Base
+from fastapi import HTTPException
 
 
 setup_logging()
@@ -33,6 +34,13 @@ app.add_middleware(LoggingMiddleware)
 app.include_router(api_router, prefix="/api/v1")
 
 logger = logging.getLogger(__name__)
+
+@app.exception_handler(HTTPException)
+async def http_exception_handler(request: Request, exc: HTTPException):
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={"message": exc.detail},
+    )
 
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
