@@ -12,7 +12,13 @@ class LoggingMiddleware(BaseHTTPMiddleware):
         process_time = time.time() - start_time
 
         logger.info(
-            f"{request.method} {request.url.path} completed in {process_time:.2f}s with status code {response.status_code}"
+            "request_completed",
+            extra={
+                "method": request.method,
+                "path": request.url.path,
+                "status_code": response.status_code,
+                "duration": process_time,
+            },
         )
 
         return response

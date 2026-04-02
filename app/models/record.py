@@ -1,7 +1,8 @@
-from sqlalchemy import Column, String, Numeric, Date, ForeignKey
+from sqlalchemy import Column, DateTime, String, Numeric, Date, ForeignKey
 from sqlalchemy.dialects.postgresql import UUID
 import uuid
 from app.db.session import Base
+from datetime import datetime, timezone
 
 
 class Record(Base):
@@ -12,3 +13,5 @@ class Record(Base):
     amount = Column(Numeric, nullable=False)
     category = Column(String)
     date = Column(Date)
+    created_at = Column(DateTime(timezone=True),default=lambda: datetime.now(timezone.utc)
+)

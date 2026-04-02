@@ -1,4 +1,5 @@
-from sqlalchemy import String, Integer, Column,Boolean
+from sqlalchemy import String, Integer, Column,Boolean,DateTime
+from datetime import datetime, timezone
 from sqlalchemy.dialects.postgresql import UUID
 import uuid
 from app.db.session import Base
@@ -11,3 +12,4 @@ class User(Base):
     email = Column(String, unique=True, index=True, nullable=False)
     hashed_password = Column(String, nullable=False)
     is_active = Column(Boolean, default=True)
+    created_at = Column(DateTime(timezone=True),default=lambda: datetime.now(timezone.utc))
