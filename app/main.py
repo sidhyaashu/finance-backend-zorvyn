@@ -6,6 +6,7 @@ from app.middleware.logging_middleware import LoggingMiddleware
 from app.core.logging import setup_logging
 from app.db.session import engine, Base
 from fastapi import HTTPException
+from app.middleware.rate_limiter import RateLimiterMiddleware
 
 
 setup_logging()
@@ -30,6 +31,7 @@ app = FastAPI(
 
 
 app.add_middleware(LoggingMiddleware)
+app.add_middleware(RateLimiterMiddleware)
 
 app.include_router(api_router, prefix="/api/v1")
 

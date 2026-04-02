@@ -3,6 +3,10 @@ from app.repositories.record_repo import RecordRepository
 from app.models.record import Record
 from app.models.user import User
 from app.core.exceptions import AppException
+import json
+from app.cache.redis import redis_client
+from app.cache.cache_keys import user_records_key
+from app.cache.cache_keys import dashboard_key
 
 class RecordService:
 
@@ -21,10 +25,32 @@ class RecordService:
             date=payload.date
         )
 
-        return self.repo.create(db, record)
+        created_record = self.repo.create(db, record)
 
-    def get_records(self, db: Session):
-        records = self.repo.get_all(db)
-        if not records:
-            raise AppException(404, "No records found")
-        return records
+        redis_client.delete(user_records_key(str(user_id)))
+        redis_client.delete(dashboard_key(str(user_id)))
+
+        return created_record
+
+    def get_records(self, db: Session, user_id: str):
+
+        cache_key = user_records_key(user_id)
+
+        cached = redis_client.get(cache_key)
+        if cached:
+            return json.loads(str(cached))
+
+        records = self.repo.get_by_user(db, user_id)
+
+        result = [
+            {
+                "id": str(r.id),
+                "amount": r.amount,
+                "category": r.category
+            }
+            for r in records
+        ]
+
+        redis_client.set(cache_key, json.dumps(result), ex=60)
+
+        return result

@@ -20,4 +20,4 @@ def get_records(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    return service.get_records(db)
+    return service.get_records(db, str(current_user.id))

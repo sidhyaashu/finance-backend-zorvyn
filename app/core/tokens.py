@@ -1,11 +1,6 @@
 from jose import jwt
 from datetime import datetime, timedelta
-
-SECRET_KEY = "secret"
-ALGORITHM = "HS256"
-
-ACCESS_EXPIRE_MINUTES = 15
-REFRESH_EXPIRE_DAYS = 7
+from .config import SECRET_KEY, ALGORITHM, ACCESS_EXPIRE_MINUTES, REFRESH_EXPIRE_DAYS
 
 
 def create_access_token(user_id: str):
