@@ -1,0 +1,128 @@
+# =========================
+# 🐍 Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# =========================
+# 🔐 Environment variables
+# =========================
+.env
+.env.*
+*.env
+
+# =========================
+# 🧪 Testing & Coverage
+# =========================
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+pytest_cache/
+
+# =========================
+# 📝 Logs
+# =========================
+*.log
+logs/
+*.out
+
+# =========================
+# 🧠 IDE / Editor
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# =========================
+# 🐳 Docker
+# =========================
+docker-compose.override.yml
+*.tar
+*.pid
+
+# Ignore local docker volumes/data
+docker-data/
+postgres-data/
+redis-data/
+
+# =========================
+# 🐘 PostgreSQL
+# =========================
+*.sql
+*.dump
+
+# =========================
+# 🔁 Alembic (migrations)
+# =========================
+# Keep migration scripts, ignore cache
+alembic/versions/*.pyc
+alembic/versions/__pycache__/
+
+# =========================
+# ⚡ Redis
+# =========================
+dump.rdb
+appendonly.aof
+
+# =========================
+# 🌐 Nginx
+# =========================
+nginx/logs/
+nginx/*.log
+
+# =========================
+# 🧾 Static & Media (optional)
+# =========================
+staticfiles/
+media/
+
+# =========================
+# 🔒 Secrets / Keys
+# =========================
+*.pem
+*.key
+*.crt
+secrets/
+
+# =========================
+# 📦 SQLAlchemy / DB
+# =========================
+*.db
+*.sqlite3
+
+# =========================
+# 🧹 OS Files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# 🧪 Misc
+# =========================
+*.bak
+*.tmp
+*.orig

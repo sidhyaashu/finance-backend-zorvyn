@@ -1,0 +1,23 @@
+[project]
+name = "finance-backend"
+version = "0.1.0"
+description = "Finance Data Processing Backend"
+authors = [
+    {name = "Asutosh Sidhya"}
+]
+requires-python = ">=3.10"
+
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "sqlalchemy",
+    "psycopg2-binary",
+    "python-dotenv",
+    "pydantic"
+]
+
+[tool.black]
+line-length = 88
+
+[tool.isort]
+profile = "black"
