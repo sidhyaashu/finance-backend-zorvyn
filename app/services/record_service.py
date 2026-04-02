@@ -45,7 +45,7 @@ class RecordService:
         result = [
             {
                 "id": str(r.id),
-                "amount": r.amount,
+                "amount": float(r.amount),
                 "category": r.category
             }
             for r in records

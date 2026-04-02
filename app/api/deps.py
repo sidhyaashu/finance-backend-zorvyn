@@ -1,12 +1,10 @@
 from fastapi import Depends, HTTPException, Header
 from sqlalchemy.orm import Session
 from jose import jwt, JWTError
+from app.core.config import SECRET_KEY, ALGORITHM
 
 from app.db.session import SessionLocal
 from app.models.user import User
-
-SECRET_KEY = "secret"
-ALGORITHM = "HS256"
 
 
 # DB Dependency
