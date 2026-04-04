@@ -1,8 +1,8 @@
 import redis
-import os
+from app.core.config import REDIS_HOST, REDIS_PORT
 
 redis_client = redis.Redis(
-    host=os.getenv("REDIS_HOST", "localhost"),
-    port=int(os.getenv("REDIS_PORT", 6379)),
+    host=REDIS_HOST,
+    port=REDIS_PORT,
     decode_responses=True
 )

@@ -1,14 +1,16 @@
 import time
 from starlette.middleware.base import BaseHTTPMiddleware
 from fastapi import Request, HTTPException
+from fastapi.responses import JSONResponse
 from app.cache.redis import redis_client
 from jose import jwt, JWTError
 from app.core.config import SECRET_KEY, ALGORITHM
+from app.core.constants import RATE_LIMIT_REQUESTS, RATE_LIMIT_WINDOW
 
 
 class RateLimiterMiddleware(BaseHTTPMiddleware):
 
-    def __init__(self, app, limit=100, window=60):
+    def __init__(self, app, limit=RATE_LIMIT_REQUESTS, window=RATE_LIMIT_WINDOW):
         super().__init__(app)
         self.limit = limit
         self.window = window
@@ -38,13 +40,21 @@ class RateLimiterMiddleware(BaseHTTPMiddleware):
                 current = current.decode("utf-8")
 
             if int(current) >= self.limit: 
-                raise HTTPException(status_code=429, detail="Too Many Requests")
+                return JSONResponse(
+                    status_code=429,
+                    content={"message": "Too many requests. Please slow down."},
+                    headers={"Retry-After": str(self.window)}
+                )
 
         # ⚡ Increment count (atomic)
-        pipe = redis_client.pipeline()
-        pipe.incr(key, 1)
-        pipe.expire(key, self.window)
-        pipe.execute()
+        try:
+            pipe = redis_client.pipeline()
+            pipe.incr(key, 1)
+            pipe.expire(key, self.window)
+            pipe.execute()
+        except Exception as e:
+            # Fallback: Don't block the request if Redis is down in production
+            pass
 
         response = await call_next(request)
         return response

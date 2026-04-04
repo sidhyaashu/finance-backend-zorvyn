@@ -1,20 +1,21 @@
-# Base image
 FROM python:3.11-slim
 
 # Set working directory
 WORKDIR /app
 
-# Copy files
+# Install dependencies first (layer cache)
 COPY requirements.txt .
-
-# Install dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy project
+# Copy project source
 COPY . .
+
+# Copy and make entrypoint executable
+COPY docker/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
 
 # Expose port
 EXPOSE 8000
 
-# Run app with Gunicorn
-CMD ["gunicorn", "-k", "uvicorn.workers.UvicornWorker", "app.main:app", "--bind", "0.0.0.0:8000", "--workers", "4"]
+# Use entrypoint (runs alembic migrations then starts gunicorn)
+ENTRYPOINT ["/entrypoint.sh"]

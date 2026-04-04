@@ -16,6 +16,9 @@ class AuthService:
         if not user or not verify_password(password, str(user.hashed_password)):
             raise AppException(401, "Invalid credentials")
 
+        if not user.is_active:
+            raise AppException(403, "Account is deactivated")
+
         access_token = create_access_token(str(user.id))
         refresh_token = create_refresh_token(str(user.id))
 
