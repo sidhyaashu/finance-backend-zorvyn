@@ -358,6 +358,54 @@ pytest --cov=app tests/
 
 ---
 
+## 🤔 Assumptions
+- **Currency Scope:** All financial records are currently assumed to represent a single base currency, as real-time multi-currency conversion is outside the MVP scope.
+- **Data Deletion:** "Deleted" records are never actually removed from the database immediately. We employ soft-deletion to ensure financial compliance and prevent accidental permanent loss.
+- **Timezones:** All dates and times are stored and processed purely in UTC to eliminate regional discrepancies.
+
+---
+
+## ⚖️ Trade-offs
+- **Relational vs. NoSQL:** Chose PostgreSQL over a NoSQL document database to enforce strict ACID compliance and guarantee referential integrity across the financial ledger, trading off some theoretical horizontal scaling speed for absolute data safety.
+- **Redis Write-Through Caching:** This strategy drastically speeds up dashboard load times read requests (essential for a dashboard). However, it slightly increases the latency of write operations (create/update/delete) as they must simultaneously invalidate the cache to prevent stale data.
+
+---
+
+## 💻 API Example
+
+Here is a quick example of interacting with the API to create a new financial record.
+
+**POST** `/api/v1/records/`
+*Headers: `Authorization: Bearer <your_jwt_token>`*
+
+**Request Payload:**
+```json
+{
+  "amount": 1500.00,
+  "type": "income",
+  "category": "Salary",
+  "date": "2023-10-01",
+  "notes": "October Base Salary"
+}
+```
+
+**Response Example (200 OK):**
+```json
+{
+  "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "user_id": "123e4567-e89b-12d3-a456-426614174000",
+  "amount": 1500.00,
+  "type": "income",
+  "category": "Salary",
+  "date": "2023-10-01",
+  "notes": "October Base Salary",
+  "created_at": "2023-10-01T12:00:00Z",
+  "updated_at": "2023-10-01T12:00:00Z"
+}
+```
+
+---
+
 ## 📡 API Documentation
 Once running, you can explore the interactive API documentation at:
 - **Swagger UI:** [http://localhost:8000/docs](http://localhost:8000/docs)
@@ -369,4 +417,4 @@ Once running, you can explore the interactive API documentation at:
 **Asutosh Sidhya**  
 📧 [sidhyaasutosh@gmail.com](mailto:sidhyaasutosh@gmail.com)  
 📞 +91 9749571885  
-🔗 [LinkedIn](https://www.linkedin.com/feed/) | [Portfolio](https://sidhya-profile.vercel.app/) | [Frontend UI](https://github.com/sidhyaashu/finance-frontend-zorvyn)
+🔗 [LinkedIn](https://www.linkedin.com/in/asutoshsidhya8170/) | [Portfolio](https://sidhya-profile.vercel.app/) | [Frontend UI](https://github.com/sidhyaashu/finance-frontend-zorvyn)
