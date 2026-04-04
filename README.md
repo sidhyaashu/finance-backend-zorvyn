@@ -9,6 +9,29 @@ A high-performance, secure, and scalable finance dashboard backend built with **
 
 ---
 
+## ✨ Detailed Features List
+
+### 🚀 Core Backend Capabilities
+- **High-Performance API**: Written in FastAPI, leveraging Python's `asyncio` for blistering fast I/O bound operations.
+- **Strict Data Validation**: Deep integration with Pydantic v2 to guarantee strict data contracts and self-documenting APIs.
+- **Server-Side Rendering Ready**: Fully optimized endpoints providing pagination, date-filtering, and categorical search directly from the database level.
+- **Resiliency & Soft Deletes**: Zero data-loss architecture utilizing `is_deleted` flags to retain critical financial history safely.
+
+### 🔐 Enterprise-Grade Security (RBAC)
+- **Role Hierarchy Model**: Distinct permission tiers (Viewer, Analyst, Admin) mapped to integer scales for future-proof granular scaling.
+- **Dynamic JWT Authentication**: Safe, stateless access tokens coupled with stateful refresh tokens stored in the DB (allowing forced logouts of remote devices).
+- **Endpoint Protection**: Customized FastAPI dependencies `require_min_role()` to block unauthorized requests before they hit controllers.
+
+### ⚡ Sub-Millisecond Caching Strategy
+- **Redis Integration**: Write-through/invalidation caching ensures the dashboard aggregation queries hit the cache instantly for active users.
+- **Automated Invalidation**: The cache is surgically purged the moment a user creates, edits, or deletes a transaction.
+
+### 👥 Admin Command Center
+- **System-wide Omniscience**: Admin-dedicated endpoints (`/records/all`, `/users/`) allowing complete platform administration.
+- **Role Management & Account Freezing**: Immediate backend access to elevate user roles or block malicious accounts by toggling `is_active`.
+
+---
+
 ## 👤 Author Information
 - **Name:** Asutosh Sidhya
 - **Role:** Backend Developer Intern (Assignment)
